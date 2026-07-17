@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>都道府県別公衆浴場数</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- D3.jsの読み込み -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+
+    <h1>都道府県別公衆浴場数</h1>
+
+    <div class="main-container">
+        <!-- 左側：地図エリア -->
+        <div id="map-container">
+            <div id="tooltip" class="hidden"></div>
+        </div>
+
+        <!-- 右側：ランキングカードエリア -->
+        <div class="ranking-card">
+            <h2>公衆浴場数ランキング</h2>
+            
+            <!-- タブコンテナ -->
+            <div class="tab-container">
+                <div class="tabs">
+                    <div class="tab-button active" data-tab="bath-ranking">数値のみ</div>
+                    <div class="tab-button" data-tab="area-ranking">1000㎡毎</div>
+                    <div class="tab-button" data-tab="pop-ranking">10万人毎</div>
+                </div>
+                
+                <div class="tab-contents">
+                    <!-- 数値のみランキング -->
+                    <div class="tab-content active" data-tab="bath-ranking">
+                        <ul id="bath-ranking-list"></ul>
+                    </div>
+
+                    <!-- 面積ごとランキング -->
+                    <div class="tab-content" data-tab="area-ranking">
+                        <ul id="area-ranking-list"></ul>
+                    </div>
+
+                    <!-- 人口ごとランキング -->
+                    <div class="tab-content" data-tab="pop-ranking">
+                        <ul id="pop-ranking-list"></ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 詳細を表示するボタン -->
+            <button class="button-panel">詳細を表示する</button>
+        </div>
+    </div>
+
+    <!-- 47都道府県すべてを表示するスライド詳細パネル -->
+    <div id="panel-container">
+        <div class="inner">
+            <!-- ボタン内を空にし、CSSでモダンな「×」を描画 -->
+            <button class="button-close"></button>
+            <h3 id="panel-title">公衆浴場数 全順位</h3>
+            <div class="panel-scroll-area">
+                <ol id="all-ranking-list"></ol>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScriptファイルの読み込み -->
+    <script src="script.js"></script>
+</body>
+</html>
